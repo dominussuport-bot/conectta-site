@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conectta · Soluções em TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8ff;
+  --bg-soft:#eef3fe;
+  --panel:#ffffff;
+  --line:#e2eafb;
+  --line-strong:#cdddf7;
+  --cyan:#06b6d4;
+  --cyan-soft:#e6fbff;
+  --blue:#2563eb;
+  --blue-deep:#1d4ed8;
+  --ink:#0c1a33;
+  --ink-2:#2a3b57;
+  --muted:#5d7094;
+  --shadow:0 18px 50px -24px rgba(23,59,130,.4);
+  --shadow-sm:0 10px 30px -18px rgba(23,59,130,.35);
+  --radius:18px;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+h1,h2,h3,.logo{font-family:var(--display);font-feature-settings:"ss01"}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(37,99,235,.18);color:var(--blue-deep)}
+
+/* ---------- Background layers ---------- */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
+}
+.bg-glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px)}
+.bg-glow.a{top:-220px;left:-140px;width:560px;height:560px;background:radial-gradient(circle,rgba(37,99,235,.18),transparent 70%)}
+.bg-glow.b{top:180px;right:-180px;width:520px;height:520px;background:radial-gradient(circle,rgba(6,182,212,.16),transparent 70%)}
+.wrap{position:relative;z-index:2}
+
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+.nav{max-width:1200px;margin:0 auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between}
+header.scrolled{backdrop-filter:blur(14px);background:rgba(245,248,255,.82);border-bottom:1px solid var(--line);box-shadow:0 4px 30px -20px rgba(23,59,130,.5)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.logo img{height:54px;width:auto;display:block}
+.foot .logo img{height:60px}
+.logo .mark{width:34px;height:34px;flex:none}
+.logo .tt{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.56rem;letter-spacing:.42em;color:var(--muted);font-weight:600;margin-top:-4px}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--ink-2);font-weight:500;transition:.2s;position:relative}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.25s}
+.nav-links a:not(.btn):hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;border:0;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;box-shadow:0 10px 26px -8px rgba(37,99,235,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -8px rgba(37,99,235,.7)}
+.btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.menu-toggle{display:none;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 26px 90px;position:relative}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);font-size:.78rem;font-family:var(--mono);color:var(--blue);margin-bottom:28px;animation:fade .8s both;box-shadow:var(--shadow-sm)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-bottom:26px;animation:fade .8s .08s both;color:var(--ink)}
+.hero h1 .grad{background:linear-gradient(110deg,var(--cyan),var(--blue) 60%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink-2);max-width:620px;margin-bottom:38px;animation:fade .8s .16s both}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;animation:fade .8s .24s both}
+.hero-stats{display:flex;gap:44px;margin-top:70px;flex-wrap:wrap;animation:fade .8s .32s both}
+.stat b{font-size:2.1rem;font-weight:800;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+@keyframes fade{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- Section frame ---------- */
+section{padding:100px 26px;position:relative}
+.container{max-width:1200px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.section-head{max-width:640px;margin-bottom:60px}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:18px;color:var(--ink)}
+.section-head p{color:var(--ink-2);font-size:1.05rem}
+
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.3s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(37,99,235,.07),transparent 60%);opacity:0;transition:.3s}
+.card:hover{border-color:var(--line-strong);transform:translateY(-5px);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(135deg,var(--cyan-soft),#eef3fe);border:1px solid var(--line-strong);color:var(--blue)}
+.card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.card p{color:var(--ink-2);font-size:.95rem}
+.card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:7px;background:var(--bg-soft);border:1px solid var(--line);color:var(--blue)}
+
+/* ---------- About / split ---------- */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.about-visual{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(145deg,#fff,var(--bg-soft));display:grid;place-items:center;box-shadow:var(--shadow)}
+.about-visual .ring{position:absolute;border:1px solid var(--line-strong);border-radius:50%}
+.r1{width:72%;height:72%}
+.r2{width:50%;height:50%;border-color:rgba(6,182,212,.4)}
+.r3{width:28%;height:28%}
+.spin{animation:spin 24s linear infinite}
+.spin-rev{animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-visual .core{width:84px;height:84px;border-radius:20px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;box-shadow:0 0 50px -6px rgba(37,99,235,.6);z-index:2}
+.about-visual .node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.feature-list{list-style:none;margin-top:28px;display:grid;gap:16px}
+.feature-list li{display:flex;gap:14px;align-items:flex-start}
+.feature-list .check{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--cyan-soft);border:1px solid var(--line-strong);color:var(--blue);font-size:.8rem;margin-top:2px}
+.feature-list b{display:block;font-weight:600;color:var(--ink)}
+.feature-list span{color:var(--muted);font-size:.9rem}
+
+/* ---------- Marquee brands ---------- */
+.brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;overflow:hidden;position:relative;background:var(--panel)}
+.brands::before,.brands::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.brands::before{left:0;background:linear-gradient(90deg,var(--panel),transparent)}
+.brands::after{right:0;background:linear-gradient(270deg,var(--panel),transparent)}
+.marquee{display:flex;align-items:center;gap:64px;width:max-content;animation:scroll 32s linear infinite}
+.marquee img{height:34px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.55;transition:.35s}
+.marquee img:hover{filter:none;opacity:1}
+.brands:hover .marquee{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;align-items:start}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.pcard .head{display:block;font-size:0;position:relative}
+.pcard .phead{width:100%;aspect-ratio:43/20;object-fit:cover;object-position:top center;display:block}
+.pcard .tilebg{width:100%;aspect-ratio:43/20;display:block}
+.pcard .badge{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue-deep);font-family:var(--display);font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:14px;box-shadow:0 10px 22px -10px rgba(23,59,130,.6)}
+.pcard .badge svg{width:20px;height:20px;color:var(--blue)}
+.pcard .pbody{padding:28px}
+.pcard .pbody h3{font-size:1.5rem;font-weight:700;margin-bottom:12px;letter-spacing:-.01em;color:var(--ink)}
+.pcard .pbody p{color:var(--ink-2);font-size:1rem;line-height:1.55}
+.ptags{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ptag{display:inline-flex;align-items:center;gap:9px;background:var(--bg-soft);color:var(--blue);font-weight:600;padding:11px 18px;border-radius:16px;font-size:.92rem}
+.ptag svg{width:19px;height:19px;stroke-width:1.9}
+.proj{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);transition:.3s;box-shadow:var(--shadow-sm)}
+.proj:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.proj .thumb{height:160px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue),#60a5fa)}
+.proj .thumb.t2{background:linear-gradient(135deg,var(--cyan),#2563eb)}
+.proj .thumb.t3{background:linear-gradient(135deg,#6366f1,#22d3ee)}
+.proj .thumb .mini-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:26px 26px}
+.proj .thumb .badge{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:.7rem;padding:5px 11px;border-radius:7px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.6);color:var(--blue-deep);backdrop-filter:blur(6px)}
+.proj .body{padding:24px}
+.proj h3{font-size:1.15rem;margin-bottom:8px;color:var(--ink)}
+.proj p{color:var(--ink-2);font-size:.9rem}
+.proj .meta{display:flex;gap:16px;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--blue)}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--panel);position:relative;box-shadow:var(--shadow-sm)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:14px;opacity:.9}
+.step h3{font-size:1.1rem;margin-bottom:8px;color:var(--ink)}
+.step p{color:var(--ink-2);font-size:.9rem}
+
+/* ---------- CTA ---------- */
+.cta-box{border:1px solid var(--line-strong);border-radius:28px;padding:64px 40px;text-align:center;background:linear-gradient(145deg,#fff,var(--bg-soft));position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.cta-box::before{content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.14),transparent 65%);pointer-events:none}
+.cta-box h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;position:relative;color:var(--ink)}
+.cta-box p{color:var(--ink-2);max-width:520px;margin:0 auto 34px;position:relative}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:60px 26px 36px;background:var(--panel)}
+.foot{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot .about-col{max-width:320px}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:14px}
+.foot-links{display:flex;gap:70px;flex-wrap:wrap}
+.foot-col h4{font-size:.78rem;font-family:var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.foot-col a{display:block;color:var(--ink-2);font-size:.92rem;margin-bottom:10px;transition:.2s}
+.foot-col a:hover{color:var(--blue)}
+.foot-bottom{max-width:1200px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem;font-family:var(--mono)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .nav-links{position:fixed;top:72px;right:16px;left:16px;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;background:rgba(255,255,255,.98);border:1px solid var(--line-strong);border-radius:16px;backdrop-filter:blur(16px);display:none;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:10px 6px}
+  .menu-toggle{display:block}
+  .about{grid-template-columns:1fr;gap:40px}
+  .hero-stats{gap:28px}
+  section{padding:72px 20px}
+}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<div class="bg-grid"></div>
+<div class="bg-glow a"></div>
+<div class="bg-glow b"></div>
+
+<div class="wrap">
+<header id="hdr">
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <img src="assets/conectta-logo.png" alt="Conectta · Soluções em TI">
+    </a>
+    <div class="nav-links" id="navlinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato" class="btn btn-primary">Fale conosco</a>
+    </div>
+    <button class="menu-toggle" id="mt" aria-label="menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="pill"><span class="dot"></span>Consultoria em Redes &amp; Infraestrutura de TI</div>
+    <h1>Infraestrutura de rede<br>que <span class="grad">conecta o seu negócio</span></h1>
+    <p class="lead">Consultoria especializada em redes de alta performance — do diagnóstico ao projeto, à escolha dos equipamentos certos, à instalação e configuração. Entregamos a solução ideal para a sua casa ou empresa.</p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn btn-primary">Solicitar orçamento →</a>
+      <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>9+</b><span>anos em tecnologia</span></div>
+      <div class="stat"><b>100%</b><span>projeto sob medida</span></div>
+      <div class="stat"><b>PF + PJ</b><span>residencial &amp; empresarial</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="marquee">
+    <img src="assets/marca-mikrotik.jpg" alt="MikroTik">
+    <img src="assets/marca-ubiquiti.jpg" alt="Ubiquiti">
+    <img src="assets/marca-intelbras.jpg" alt="Intelbras">
+    <img src="assets/marca-asus.jpg" alt="ASUS">
+    <img src="assets/marca-tplink.jpg" alt="TP-Link">
+    <img src="assets/marca-huawei.png" alt="Huawei" style="height:23px">
+    <img src="assets/marca-intel.jpg" alt="Intel">
+    <img src="assets/marca-mikrotik.jpg" alt="MikroTik">
+    <img src="assets/marca-ubiquiti.jpg" alt="Ubiquiti">
+    <img src="assets/marca-intelbras.jpg" alt="Intelbras">
+    <img src="assets/marca-asus.jpg" alt="ASUS">
+    <img src="assets/marca-tplink.jpg" alt="TP-Link">
+    <img src="assets/marca-huawei.png" alt="Huawei" style="height:23px">
+    <img src="assets/marca-intel.jpg" alt="Intel">
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Serviços</div>
+      <h2>Soluções completas em redes e tecnologia</h2>
+      <p>Da vistoria técnica à instalação e configuração, cuidamos de cada etapa do seu projeto — indicando os melhores equipamentos e as melhores práticas.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a9 9 0 0114 0M8 16a5 5 0 018 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Redes Wi-Fi &amp; Mesh</h3>
+        <p>Cobertura total sem pontos mortos. Projetos de Wi-Fi corporativo e residencial com roaming perfeito entre ambientes.</p>
+        <div class="tags"><span class="tag">Wi-Fi 6</span><span class="tag">Mesh</span><span class="tag">UniFi</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V6M4 6l5 4 4-5 4 7 3-3"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="20" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Consultoria &amp; Projetos de Rede</h3>
+        <p>Vistoria técnica, dimensionamento e projeto da solução ideal — com lista de materiais e links para você comprar os equipamentos certos.</p>
+        <div class="tags"><span class="tag">Vistoria</span><span class="tag">Projeto</span><span class="tag">PF &amp; PJ</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h2M12 11h5M7 14h10"/></svg></div>
+        <h3>Roteadores &amp; MikroTik</h3>
+        <p>Instalação e configuração de roteadores MikroTik e similares: VLANs, firewall, QoS e controle de banda para redes estáveis e seguras.</p>
+        <div class="tags"><span class="tag">MikroTik</span><span class="tag">VLAN</span><span class="tag">Firewall</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg></div>
+        <h3>Automação Residencial</h3>
+        <p>Casa inteligente: instalamos e configuramos iluminação, climatização, cenas e controle por app ou voz — e indicamos os equipamentos ideais para o seu ambiente.</p>
+        <div class="tags"><span class="tag">Smart Home</span><span class="tag">IoT</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+        <h3>Segurança Eletrônica</h3>
+        <p>Consultoria em CFTV e câmeras IP: indicamos o sistema ideal e orientamos a configuração. A instalação física fica com o profissional de sua confiança.</p>
+        <div class="tags"><span class="tag">CFTV</span><span class="tag">Câmeras IP</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <h3>Desenvolvimento de Software</h3>
+        <p>Sistemas e soluções sob medida que conectam processos, otimizam a operação e automatizam o seu dia a dia.</p>
+        <div class="tags"><span class="tag">Sistemas</span><span class="tag">Web</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l2-7 4 14 2-7h6"/></svg></div>
+        <h3>Acompanhamento Técnico</h3>
+        <p>Suporte e acompanhamento técnico contínuo: garantimos que a rede e a infraestrutura estejam adequadas para sustentar automações e novas tecnologias — como robôs de IA — funcionando de verdade.</p>
+        <div class="tags"><span class="tag">Consultoria</span><span class="tag">Suporte</span><span class="tag">Infraestrutura</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 9l2 2 3-3"/></svg></div>
+        <h3>Escritório Tecnológico</h3>
+        <p>Consultoria completa para montar seu escritório: indicação de equipamentos, monitores e estações de trabalho, com infraestrutura pronta para a produtividade.</p>
+        <div class="tags"><span class="tag">Equipamentos</span><span class="tag">Monitores</span><span class="tag">Setup</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="container">
+    <div class="about">
+      <div class="reveal">
+        <div class="eyebrow">Sobre a Conectta</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px;color:var(--ink)">Tecnologia que conecta pessoas e cria soluções</h2>
+        <p style="color:var(--ink-2)">Mais de 9 anos de experiência em tecnologia e telecom. Atuamos como consultoria técnica — da análise do ambiente ao projeto, à escolha dos equipamentos e à instalação e configuração. Atendemos residências e empresas com projetos simples ou complexos, sempre com transparência e compromisso.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><div><b>Vistoria técnica especializada</b><span>Análise completa do local antes de qualquer projeto, para PF e PJ.</span></div></li>
+          <li><span class="check">✓</span><div><b>Lista de materiais com links</b><span>Orientamos a compra dos equipamentos certos, sem desperdício.</span></div></li>
+          <li><span class="check">✓</span><div><b>Instalação e configuração</b><span>Instalamos e configuramos roteadores e automação, com apoio técnico até tudo funcionar.</span></div></li>
+        </ul>
+      </div>
+      <div class="about-visual reveal">
+        <div class="ring r1 spin"></div>
+        <div class="ring r2 spin-rev"></div>
+        <div class="ring r3 spin"></div>
+        <div class="node" style="top:8%;left:48%"></div>
+        <div class="node" style="top:48%;left:90%"></div>
+        <div class="node" style="top:90%;left:30%"></div>
+        <div class="node" style="top:30%;left:12%;background:var(--blue);box-shadow:0 0 14px var(--blue)"></div>
+        <div class="core">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="9" r="3.4" fill="#fff"/><circle cx="31" cy="27" r="3.4" fill="#fff"/>
+            <circle cx="9" cy="27" r="3.4" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/>
+            <path d="M20 9 L20 20 L31 27 M20 20 L9 27" stroke="#fff" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projetos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Projetos</div>
+      <h2>Estruturas que entregam performance</h2>
+      <p>Alguns dos ambientes onde a infraestrutura Conectta faz a diferença todos os dias.</p>
+    </div>
+    <div class="proj-grid">
+
+      <!-- Hotel Santorini -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-hotel.png" alt="Rede Hoteleira — Hotelaria">
+        </div>
+        <div class="pbody">
+          <h3>Rede Hoteleira</h3>
+          <p>Wi-Fi de alta densidade para hóspedes e gestão, com cobertura total em todas as áreas e rede administrativa isolada.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a9 9 0 0 1 14 0M8 16a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>Wi-Fi corporativo</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a9 9 0 0 1 14 0M8 16a5 5 0 0 1 8 0M2 9a13 13 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>Cobertura total</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supermercado Sul América -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-super.png" alt="Rede Supermercado — Varejo">
+        </div>
+        <div class="pbody">
+          <h3>Rede Supermercado</h3>
+          <p>Integração e configuração de roteadores com capacidade de gerenciamento, interligando todas as filiais em uma única rede estável para PDVs e sistemas internos, sem interrupções.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>Roteador gerenciável</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8M12 13v3"/></svg>Interligação de filiais</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Residência de alto padrão -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-resid.png" alt="Residência de alto padrão — Residencial">
+        </div>
+        <div class="pbody">
+          <h3>Residência de alto padrão</h3>
+          <p>Automação, Wi-Fi mesh e segurança integrados em um projeto completo de casa inteligente e conectada.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M6 10v9h12v-9M10 14.5a3 3 0 0 1 4 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>Smart Home</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l7 13H5z"/><circle cx="12" cy="5" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/></svg>Mesh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indústria de Laticínios -->
+      <div class="pcard reveal">
+        <div class="head">
+          <svg class="tilebg" viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgD" x1="0" y1="0" x2="400" y2="186" gradientUnits="userSpaceOnUse"><stop stop-color="#1e40af"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+              <radialGradient id="glowD" cx="0.72" cy="0.1" r="0.9"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="186" fill="url(#bgD)"/>
+            <g stroke="#fff" stroke-opacity=".07" stroke-width="1"><path d="M0 46h400M0 93h400M0 139h400M57 0v186M133 0v186M209 0v186M285 0v186M361 0v186"/></g>
+            <rect width="400" height="186" fill="url(#glowD)"/>
+            <g transform="translate(200,120)" fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M-54 8a54 54 0 0 1 108 0" stroke-width="10" stroke-opacity=".3"/>
+              <path d="M-54 8a54 54 0 0 1 74 -48" stroke-width="10"/>
+              <line x1="0" y1="8" x2="28" y2="-22" stroke-width="6"/>
+              <circle cx="0" cy="8" r="7.5" fill="#fff" stroke="none"/>
+            </g>
+          </svg>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V11l5 3v7z"/><path d="M3 21h18M8 21v-3M13 21v-3"/></svg>Laticínio</span>
+        </div>
+        <div class="pbody">
+          <h3>Indústria de Laticínios</h3>
+          <p>Diagnóstico de desempenho e reestruturação da rede: substituição do roteador residencial por MikroTik RB3011 para gerenciamento e acesso remoto ao servidor local, com otimização de estações críticas (migração HDD → SSD). Resultado: menor latência e ganho expressivo de desempenho.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>MikroTik RB3011</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16M12 4a13 13 0 0 0 0 16"/></svg>Acesso remoto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital -->
+      <div class="pcard reveal">
+        <div class="head">
+          <svg class="tilebg" viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgE" x1="0" y1="0" x2="400" y2="186" gradientUnits="userSpaceOnUse"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+              <radialGradient id="glowE" cx="0.72" cy="0.1" r="0.9"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="186" fill="url(#bgE)"/>
+            <g stroke="#fff" stroke-opacity=".07" stroke-width="1"><path d="M0 46h400M0 93h400M0 139h400M57 0v186M133 0v186M209 0v186M285 0v186M361 0v186"/></g>
+            <rect width="400" height="186" fill="url(#glowE)"/>
+            <g transform="translate(200,100)" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-86 6H-40l9-34 12 60 10-40 7 20h18"/>
+            </g>
+            <circle cx="236" cy="106" r="7" fill="#fff"/>
+          </svg>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>Saúde</span>
+        </div>
+        <div class="pbody">
+          <h3>Rede Hospitalar</h3>
+          <p>Rede recém-instalada e subdimensionada para a alta demanda do hospital. Substituição do roteador do provedor por MikroTik RB5009UG+S+IN (10 Gbps) com configuração completa, link de backup via Starlink e troca de switches que geravam loop. Resultado: comunicação estável e rede preparada para a operação.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>MikroTik RB5009 · 10G</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a9 9 0 0 1 9-9M4 20a4.5 4.5 0 0 1 4.5-4.5"/><circle cx="6" cy="18" r="1.6"/><path d="M14 10l6-6M16.5 7.5l2 2"/></svg>Backup Starlink</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como trabalhamos</div>
+      <h2>Do diagnóstico à configuração, sem dor de cabeça</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Vistoria &amp; Análise</h3><p>Visitamos o local, entendemos a necessidade e mapeamos o ambiente técnico.</p></div>
+      <div class="step reveal"><h3>Projeto &amp; Materiais</h3><p>Desenhamos a solução ideal e entregamos a lista de equipamentos com links.</p></div>
+      <div class="step reveal"><h3>Instalação &amp; Configuração</h3><p>Instalamos e configuramos roteadores e automação; em serviços como segurança, a instalação física fica com outro profissional.</p></div>
+      <div class="step reveal"><h3>Acompanhamento</h3><p>Validamos os ajustes finais, documentamos a solução e damos suporte técnico.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Vamos conectar o seu projeto?</h2>
+      <p>Fale com a Conectta e receba um orçamento sob medida para a sua rede, empresa ou residência.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/5533999394073?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20com%20a%20Conectta" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.5c0 1.6 1.2 3.2 1.3 3.4.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.6.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.5-.3z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://instagram.com/conectta.network" class="btn btn-ghost" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          @conectta.network
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="about-col">
+      <a href="#top" class="logo">
+        <img src="assets/conectta-logo.png" alt="Conectta · Soluções em TI">
+      </a>
+      <p>Conectando tecnologia, criando soluções. Consultoria em redes, infraestrutura e desenvolvimento de software.</p>
+    </div>
+    <div class="foot-links">
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <a href="#servicos">Redes &amp; Wi-Fi</a>
+        <a href="#servicos">Consultoria</a>
+        <a href="#servicos">Automação</a>
+        <a href="#servicos">Segurança</a>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://instagram.com/conectta.network" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contato">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Conectta · Soluções em TI</span>
+    <span>Conectando tecnologia, criando soluções.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30));
+const mt=document.getElementById('mt'),nl=document.getElementById('navlinks');
+mt.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Animated network background (light)
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let w,h,pts,raf;
+function size(){w=cv.width=innerWidth;h=cv.height=Math.max(innerHeight,document.body.scrollHeight);init();}
+function init(){
+  const count=Math.min(90,Math.floor(w*h/22000));
+  pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+      if(d<140){ctx.strokeStyle='rgba(37,99,235,'+(1-d/140)*.16+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    }
+  }
+  for(const p of pts){ctx.fillStyle='rgba(6,182,212,.55)';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill();}
+  raf=requestAnimationFrame(draw);
+}
+size();draw();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200);});
+</script>
+</body>
+</html>
