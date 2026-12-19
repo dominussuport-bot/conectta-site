@@ -170,6 +170,20 @@ section{padding:100px 26px;position:relative}
 .proj p{color:var(--ink-2);font-size:.9rem}
 .proj .meta{display:flex;gap:16px;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--blue)}
 
+/* ---------- Sistemas ---------- */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.syscard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s cubic-bezier(.2,.7,.2,1);color:inherit}
+.syscard:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.syscard:hover .sys-link{gap:13px}
+.sys-head{position:relative;aspect-ratio:16/8;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line);padding:30px 34px;overflow:hidden}
+.sys-head img.logo{max-width:82%;max-height:82%;object-fit:contain;display:block}
+.sys-head .chip{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:.68rem;padding:5px 11px;border-radius:8px;background:var(--bg-soft);color:var(--blue);border:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.sys-head .chip .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 8px #16a34a}
+.sys-body{padding:26px}
+.sys-body h3{font-size:1.35rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.sys-body p{color:var(--ink-2);font-size:.96rem;line-height:1.55}
+.sys-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--blue);font-weight:600;font-size:.95rem;transition:.25s}
+
 /* ---------- Process ---------- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--panel);position:relative;box-shadow:var(--shadow-sm)}
@@ -225,6 +239,7 @@ footer{border-top:1px solid var(--line);padding:60px 26px 36px;background:var(--
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
+      <a href="#sistemas">Sistemas</a>
       <a href="#processo">Processo</a>
       <a href="#contato" class="btn btn-primary">Fale conosco</a>
     </div>
@@ -484,6 +499,48 @@ footer{border-top:1px solid var(--line);padding:60px 26px 36px;background:var(--
   </div>
 </section>
 
+<!-- SISTEMAS -->
+<section id="sistemas">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Sistemas</div>
+      <h2>Sistemas desenvolvidos pela Conectta</h2>
+      <p>Plataformas web criadas sob medida — no ar e em uso por clientes reais.</p>
+    </div>
+    <div class="sys-grid">
+
+      <a class="syscard reveal" href="https://www.sabornamedida.app.br/" target="_blank" rel="noopener">
+        <div class="sys-head">
+          <span class="chip"><span class="dot"></span>No ar</span>
+          <img class="logo" src="assets/sistema-sabor.png" alt="Sabor na Medida">
+        </div>
+        <div class="sys-body">
+          <h3>Sabor na Medida</h3>
+          <p>Plataforma de vendas online para confeitarias, padarias e doceiras: catálogo digital, encomendas, pagamento via Pix, chat com o cliente e controle financeiro e de estoque — tudo com a marca do próprio negócio.</p>
+          <span class="sys-link">Acessar sistema
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="syscard reveal" href="https://www.momentobeleza.com.br/" target="_blank" rel="noopener">
+        <div class="sys-head">
+          <span class="chip"><span class="dot"></span>No ar</span>
+          <img class="logo" src="assets/sistema-momento.png" alt="Momento Beleza">
+        </div>
+        <div class="sys-body">
+          <h3>Momento Beleza</h3>
+          <p>App de agendamento e gestão para profissionais de beleza — manicure, cabelo e estética. O cliente agenda por um link, sem instalar nada, e o profissional tem agenda, lembretes, chat, finanças e Pix em um só painel.</p>
+          <span class="sys-link">Acessar sistema
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section id="processo">
   <div class="container">
@@ -540,6 +597,7 @@ footer{border-top:1px solid var(--line);padding:60px 26px 36px;background:var(--
         <h4>Empresa</h4>
         <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
+        <a href="#sistemas">Sistemas</a>
         <a href="#processo">Processo</a>
         <a href="#contato">Contato</a>
       </div>
